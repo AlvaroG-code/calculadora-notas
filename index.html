@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GradeOS · Calculadora de notas</title>
+  <meta name="description" content="Calculadora de notas por asignatura: media ponderada, nota prevista y lo que necesitas en el examen final para aprobar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b1220'/><text x='5' y='22' font-family='monospace' font-size='16' fill='%2322d3ee'>&gt;_</text></svg>">
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">&gt;_</span>
+      <div>
+        <h1>GradeOS</h1>
+        <p class="brand-sub mono">~/curso/notas <span class="cursor">▍</span></p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="btn-export" title="Descargar copia de seguridad (JSON)">⭳ Exportar</button>
+      <label class="btn ghost" title="Restaurar desde copia (JSON)">⭱ Importar
+        <input type="file" id="file-import" accept="application/json" hidden>
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Resumen general -->
+    <section class="overview" aria-labelledby="ov-title">
+      <div class="section-head">
+        <h2 id="ov-title"><span class="hash">#</span> dashboard</h2>
+        <span class="mono muted small" id="saved-indicator">● guardado en localStorage</span>
+      </div>
+      <div class="stats" id="global-stats"></div>
+      <div class="subject-cards" id="subject-cards"></div>
+    </section>
+
+    <!-- Detalle asignatura -->
+    <section class="detail" aria-labelledby="detail-title">
+      <nav class="tabs" id="tabs" role="tablist"></nav>
+      <div class="panel" id="panel"></div>
+    </section>
+  </main>
+
+  <footer class="footer mono small muted">
+    <span>status: <span class="ok">online</span></span>
+    <span>datos guardados solo en este navegador</span>
+  </footer>
+
+  <template id="tpl-row">
+    <tr>
+      <td><input class="in in-name" type="text" placeholder="Nombre" aria-label="Nombre de la prueba"></td>
+      <td>
+        <select class="in in-type" aria-label="Tipo">
+          <option value="parcial">Parcial</option>
+          <option value="tarea">Tarea / Práctica</option>
+          <option value="final">Examen final</option>
+        </select>
+      </td>
+      <td><div class="suffix"><input class="in in-weight mono" type="number" min="0" max="100" step="0.5" aria-label="Porcentaje"><span>%</span></div></td>
+      <td><input class="in in-grade mono" type="number" min="0" max="10" step="0.01" placeholder="—" aria-label="Nota"></td>
+      <td class="mono contrib">—</td>
+      <td><button class="icon-btn del" title="Eliminar fila" aria-label="Eliminar fila">✕</button></td>
+    </tr>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
